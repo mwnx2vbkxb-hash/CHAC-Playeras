@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CC Playeras - Tienda Ampliada</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    :root { --accent: #0d6efd; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial; line-height:1.4; }
+    header { background: linear-gradient(90deg,#0d6efd22,#ff7a7a22); }
+    .product-card img { height: 220px; object-fit: cover; display:block; }
+    .offcanvas-cart { width: 460px; max-width: 96vw; }
+    .whatsapp-float { position: fixed; width: 80px; height: 80px; background:#25d366; color:#fff; border-radius:50%; bottom:20px; right:20px; display:flex; align-items:center; justify-content:center; font-size:44px; z-index:9999; box-shadow:0 6px 14px rgba(0,0,0,.35); text-decoration:none; }
+    .whatsapp-float:hover { transform: translateY(-6px); }
+    .badge-cart-count { position:absolute; top:-6px; right:-6px; font-size:12px; }
+    .category-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .hero { height: 360px; background: url('https://placehold.co/1600x600?text=CC+Playeras+%7C+Lanzamientos') center/cover no-repeat; display:flex; align-items:center; justify-content:center; color:#fff; text-shadow:0 2px 8px rgba(0,0,0,.6); }
+    .section-title { margin-top: 3rem; margin-bottom:1rem; }
+    footer { margin-top: 3rem; }
+    @media (max-width:576px){ .product-card img{height:160px;} .whatsapp-float{width:64px;height:64px;font-size:36px;} }
+  </style>
+</head>
+<body>
+
+<header class="py-2">
+  <div class="container d-flex align-items-center justify-content-between">
+    <div class="d-flex align-items-center gap-3">
+      <img src="https://placehold.co/80x80?text=Logo" alt="logo" style="height:56px;">
+      <div>
+        <h3 class="m-0">CC Playeras</h3>
+        <small class="text-muted">Playeras originales y con historia</small>
+      </div>
+    </div>
+
+    <div class="d-flex align-items-center gap-3">
+      <input id="searchInput" class="form-control form-control-sm" placeholder="Buscar (ej. Real Madrid, retro, Chivas)" style="min-width:240px;">
+      <div>
+        <button id="btnOpenCart" class="btn btn-outline-primary position-relative" data-bs-toggle="offcanvas" data-bs-target="#carritoMenu" aria-controls="carritoMenu">
+          <i class="fa fa-shopping-cart"></i>
+          <span id="cartCountBadge" class="badge bg-danger rounded-pill badge-cart-count" style="display:none">0</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero mb-4">
+  <div class="text-center">
+    <h1 style="font-size:2.4rem">Bienvenidos a CC Playeras</h1>
+    <p style="font-size:1.1rem">Explora, elige y compra la playera que más te guste</p>
+  </div>
+</section>
+
+<div class="container">
+
+  <!-- Categorías / filtros -->
+  <div class="d-flex gap-2 flex-wrap mb-4">
+    <button class="btn btn-outline-secondary category-btn active" data-cat="all">Todas</button>
+    <button class="btn btn-outline-secondary category-btn" data-cat="internacional">Internacionales</button>
+    <button class="btn btn-outline-secondary category-btn" data-cat="local">Liga MX</button>
+    <button class="btn btn-outline-secondary category-btn" data-cat="retro">Retro</button>
+    <button class="btn btn-outline-secondary category-btn" data-cat="ninos">Niños</button>
+    <button class="btn btn-outline-secondary category-btn" data-cat="ofertas">Ofertas</button>
+  </div>
+
+  <!-- SECCION: INTERNACIONALES -->
+  <h2 class="section-title">Internacionales</h2>
+  <div class="row g-4 product-grid" data-category="internacional">
+    <!-- Product template item -->
+    <div class="col-md-3 product-card-wrap product-item" data-cat="internacional" data-team="Real Madrid">
+      <div class="card product-card h-100" data-sku="RM-001">
+        <img src="https://placehold.co/600x400?text=Real+Madrid+Home" alt="Real Madrid" class="card-img-top">
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title">Playera Real Madrid - Home</h5>
+          <p class="card-text small text-muted">Temporada 2025, tejido transpirable</p>
+          <p class="price fw-bold mb-2" data-price="1200">$1200</p>
+
+          <!-- options -->
+          <div class="mb-2">
+            <label class="form-label mb-1 small">Talla</label>
+            <select class="form-select form-select-sm input-size">
+              <option>S</option><option>M</option><option>L</option><option>XL</option>
+            </select>
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label mb-1 small">Color</label>
+            <select class="form-select form-select-sm input-color">
+              <option>Blanco</option><option>Negro</option>
+            </select>
+          </div>
+
+          <div class="d-flex gap-2 align-items-center mt-auto">
+            <input type="number" class="form-control form-control-sm input-qty" min="1" value="1" style="width:86px;">
+            <button class="btn btn-primary btn-add">Agregar</button>
+            <button class="btn btn-outline-secondary btn-sm ms-auto view-more">Ver</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3 product-card-wrap product-item" data-cat="internacional" data-team="Barcelona">
+      <div class="card product-card h-100" data-sku="BC-010">
+        <img src="https://placehold.co/600x400?text=Barcelona+2025" alt="Barcelona" class="card-img-top">
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title">Playera Barcelona - Away</h5>
+          <p class="card-text small text-muted">Edición especial de gira</p>
+          <p class="price fw-bold mb-2" data-price="1150">$1150</p>
+
+          <div class="mb-2">
+            <label class="form-label mb-1 small">Talla</label>
+            <select class="form-select form-select-sm input-size"><option>S</option><option>M</option><option>L</option></select>
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label mb-1 small">Color</label>
+            <select class="form-select form-select-sm input-color"><option>Azul</option><option>Rojo</option></select>
+          </div>
+
+          <div class="d-flex gap-2 align-items-center mt-auto">
+            <input type="number" class="form-control form-control-sm input-qty" min="1" value="1" style="width:86px;">
+            <button class="btn btn-primary btn-add">Agregar</button>
+            <button class="btn btn-outline-secondary btn-sm ms-auto view-more">Ver</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3 product-card-wrap product-item" data-cat="internacional" data-team="Juventus">
+      <div class="card product-card h-100" data-sku="JV-007">
+        <img src="https://placehold.co/600x400?text=Juventus" alt="Juventus" class="card-img-top">
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title">Playera Juventus - Classic</h5>
+          <p class="card-text small text-muted">Logo bordado</p>
+          <p class="price fw-bold mb-2" data-price="1050">$1050</p>
+
+          <div class="mb-2">
+            <label class="form-label mb-1 small">Talla</label>
+            <select class="form-select form-select-sm input-size"><option>S</option><option>M</option><option>L</option></select>
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label mb-1 small">Color</label>
+            <select class="form-select form-select-sm input-color"><option>Blanco</option><option>Negro</option></select>
+          </div>
+
+          <div class="d-flex gap-2 align-items-center mt-auto">
+            <input type="number" class="form-control form-control-sm input-qty" min="1" value="1" style="width:86px;">
+            <button class="btn btn-primary btn-add">Agregar</button>
+            <button class="btn btn-outline-secondary btn-sm ms-auto view-more">Ver</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3 product-card-wrap product-item" data-cat="internacional" data-team="Liverpool">
+      <div class="card product-card h-100" data-sku="LVP-333">
+        <img src="https://placehold.co/600x400?text=Liverpool" alt="Liverpool" class="card-img-top">
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title">Playera Liverpool</h5>
+          <p class="card-text small text-muted">Edición limitada</p>
+          <p class="price fw-bold mb-2" data-price="1299">$1299</p>
+
+          <div class="mb-2">
+            <label class="form-label mb-1 small">Talla</label>
+            <select class="form-select form-select-sm input-size"><option>S</option><option>M</option><option>L</option></select>
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label mb-1 small">Color</label>
+            <select class="form-select form-select-sm input-color"><option>Rojo</option><option>Negro</option></select>
+          </div>
+
+          <div class="d-flex gap-2 align-items-center mt-auto">
+            <input type="number" class="form-control form-control-sm input-qty" min="1" value="1" style="width:86px;">
+            <button class="btn btn-primary btn-add">Agregar</button>
+            <button class="btn btn-outline-secondary btn-sm ms-auto view-more">Ver</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div> <!-- /row internacionales -->
+
+  <!-- SECCION: LIGA MX -->
+  <h2 class="section-title">Liga MX</h2>
+  <div class="row g-4 product-grid" data-category="local">
+
+    <div class="col-md-3 product-item" data-cat="local" data-team="Chivas">
+      <div class="card product-card h-100" data-sku="CH-11">
+        <img src="https://placehold.co/600x400?text=Chivas" alt="Chivas" class="card-img-top">
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title">Playera Chivas - Local</h5>
+          <p class="card-text small text-muted">Nueva temporada</p>
+          <p class="price fw-bold mb-2" data-price="799">$799</p>
+
+          <div class="mb-2">
+            <label class="form-label mb-1 small">Talla</label>
+            <select class="form-select form-select-sm input-size"><option>Niños</option><option>S</option><option>M</option></select>
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label mb-1 small">Color</label>
+            <select class="form-select form-select-sm input-color"><option>Rojo</option><option>Blanco</option></select>
+          </div>
+
+          <div class="d-flex gap-2 align-items-center mt-auto">
+            <input type="number" class="form-control form-control-sm input-qty" min="1" value="1" style="width:86px;">
+            <button class="btn btn-primary btn-add">Agregar</button>
+            <button class="btn btn-outline-secondary btn-sm ms-auto view-more">Ver</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3 product-item" data-cat="local" data-team="America">
+      <div class="card product-card h-100" data-sku="AM-22">
+        <img src="https://placehold.co/600x400?text=Am%C3%A9rica" alt="América" class="card-img-top">
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title">Playera América - Away</h5>
+          <p class="card-text small text-muted">Edición aniversario</p>
+          <p class="price fw-bold mb-2" data-price="899">$899</p>
+
+          <div class="mb-2">
+            <label class="form-label mb-1 small">Talla</label>
+            <select class="form-select form-select-sm input-size"><option>S</option><option>M</option></select>
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label mb-1 small">Color</label>
+            <select class="form-select form-select-sm input-color"><option>Amarillo</option><option>Azul</option></select>
+          </div>
+
+          <div class="d-flex gap-2 align-items-center mt-auto">
+            <input type="number" class="form-control form-control-sm input-qty" min="1" value="1" style="width:86px;">
+            <button class="btn btn-primary btn-add">Agregar</button>
+            <button class="btn btn-outline-secondary btn-sm ms-auto view-more">Ver</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3 product-item" data-cat="local" data-team="Pumas">
+      <div class="card product-card h-100" data-sku="PU-55">
+        <img src="https://placehold.co/600x400?text=Pumas" alt="Pumas" class="card-img-top">
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title">Playera Pumas - Retro</h5>
+          <p class="card-text small text-muted">Corte clásico</p>
+          <p class="price fw-bold mb-2" data-price="720">$720</p>
+
+          <div class="mb-2">
+            <label class="form-label mb-1 small">Talla</label>
+            <select class="form-select form-select-sm input-size"><option>S</option><option>M</option></select>
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label mb-1 small">Color</label>
+            <select class="form-select form-select-sm input-color"><option>Azul</option><option>Blanco</option></select>
+          </div>
+
+          <div class="d-flex gap-2 align-items-center mt-auto">
+            <input type="number" class="form-control form-control-sm input-qty" min="1" value="1" style="width:86px;">
+            <button class="btn btn-primary btn-add">Agregar</button>
+            <button class="btn btn-outline-secondary btn-sm ms-auto view-more">Ver</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3 product-item" data-cat="local" data-team="Toluca">
+      <div class="card product-card h-100" data-sku="TL-09">
+        <img src="https://placehold.co/600x400?text=Toluca" alt="Toluca" class="card-img-top">
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title">Playera Toluca - Special</h5>
+          <p class="card-text small text-muted">Edición limitada</p>
+          <p class="price fw-bold mb-2" data-price="690">$690</p>
+
+          <div class="mb-2">
+            <label class="form-label mb-1 small">Talla</label>
+            <select class="form-select form-select-sm input-size"><option>M</option><option>L</option></select>
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label mb-1 small">Color</label>
+            <select class="form-select form-select-sm input-color"><option>Rojo</option><option>Negro</option></select>
+          </div>
+
+          <div class="d-flex gap-2 align-items-center mt-auto">
+            <input type="number" class="form-control form-control-sm input-qty" min="1" value="1" style="width:86px;">
+            <button class="btn btn-primary btn-add">Agregar</button>
+            <button class="btn btn-outline-secondary btn-sm ms-auto view-more">Ver</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div> <!-- /row liga mx -->
+
+  <!-- SECCION: RETRO -->
+  <h2 class="section-title">Retro & Colección</h2>
+  <div class="row g-4 product-grid" data-category="retro">
+    <div class="col-md-3 product-item" data-cat="retro" data-team="Retro">
+      <div class="card product-card h-100" data-sku="RT-101">
+        <img src="https://placehold.co/600x400?text=Retro+1" alt="Retro 1" class="card-img-top">
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title">Playera Retro 90s</h5>
+          <p class="card-text small text-muted">Diseño vintage</p>
+          <p class="price fw-bold mb-2" data-price="650">$650</p>
+
+          <div class="mb-2">
+            <select class="form-select form-select-sm input-size"><option>S</option><option>M</option></select>
+          </div>
+
+          <div class="mb-2">
+            <select class="form-select form-select-sm input-color"><option>Beige</option><option>Negro</option></select>
+          </div>
+
+          <div class="d-flex gap-2 align-items-center mt-auto">
+            <input type="number" class="form-control form-control-sm input-qty" min="1" value="1" style="width:86px;">
+            <button class="btn btn-primary btn-add">Agregar</button>
+            <button class="btn btn-outline-secondary btn-sm ms-auto view-more">Ver</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add more retro items if desired -->
+    <div class="col-md-3 product-item" data-cat="retro" data-team="Retro">
+      <div class="card product-card h-100" data-sku="RT-102">
+        <img src="https://placehold.co/600x400?text=Retro+2" alt="Retro 2" class="card-img-top">
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title">Playera Vintage Estampada</h5>
+          <p class="price fw-bold mb-2" data-price="580">$580</p>
+          <div class="mb-2"><select class="form-select form-select-sm input-size"><option>S</option><option>M</option></select></div>
+          <div class="mb-2"><select class="form-select form-select-sm input-color"><option>Gris</option><option>Negro</option></select></div>
+          <div class="d-flex gap-2 align-items-center mt-auto">
+            <input type="number" class="form-control form-control-sm input-qty" min="1" value="1" style="width:86px;">
+            <button class="btn btn-primary btn-add">Agregar</button>
+            <button class="btn btn-outline-secondary btn-sm ms-auto view-more">Ver</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div> <!-- /row retro -->
+
+  <!-- LARGO: Texto, testimonios, FAQs para alargar la página -->
+  <section class="my-5">
+    <h3>Sobre nuestras playeras</h3>
+    <p>Nuestras playeras son de calidad y hechas para durar. Tenemos ediciones limitadas, réplicas auténticas y diseños exclusivos. Puedes elegir talla y color y recibir en tu domicilio.</p>
+
+    <h4 class="mt-4">Testimonios</h4>
+    <div class="row">
+      <div class="col-md-4">
+        <blockquote class="blockquote p-3 border rounded">"Me llegó rápido y la playera se siente genial. Muy recomendable." <footer class="blockquote-footer">Carlos</footer></blockquote>
+      </div>
+      <div class="col-md-4">
+        <blockquote class="blockquote p-3 border rounded">"Buena atención cuando tuve una duda sobre la talla" <footer class="blockquote-footer">María</footer></blockquote>
+      </div>
+      <div class="col-md-4">
+        <blockquote class="blockquote p-3 border rounded">"Compré para mi hijo y le encantó" <footer class="blockquote-footer">Juan</footer></blockquote>
+      </div>
+    </div>
+
+    <h4 class="mt-4">Preguntas frecuentes</h4>
+    <div class="accordion" id="faq">
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="faq1">
+          <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1">¿Cómo hago cambios o devoluciones?</button>
+        </h2>
+        <div id="collapse1" class="accordion-collapse collapse show" data-bs-parent="#faq">
+          <div class="accordion-body">Escribenos por WhatsApp y te indicamos el proceso. Tienes 7 días para cambios.</div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="faq2">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse2">¿Los precios incluyen envío?</button>
+        </h2>
+        <div id="collapse2" class="accordion-collapse collapse" data-bs-parent="#faq">
+          <div class="accordion-body">Algunas promociones incluyen envío gratis, revisa en la página del producto.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Galería dinámica (ya existe) -->
+  <section id="agregar-imagen" class="my-5">
+    <h3>Agregar imágenes a la galería</h3>
+    <div class="input-group mb-3">
+      <input id="inputImagen" type="text" class="form-control" placeholder="Pega URL de la imagen">
+      <button id="btnAgregarImagen" class="btn btn-primary">Agregar</button>
+    </div>
+    <div id="galeria" class="row g-3"></div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white py-4 text-center">
+    <div class="container">
+      <p class="mb-1">© 2025 CC Playeras</p>
+      <small>Hecho con ❤️ — Equipo CC</small>
+    </div>
+  </footer>
+
+</div> <!-- /container -->
+
+<!-- Carrito Offcanvas (mejorado) -->
+<div class="offcanvas offcanvas-end offcanvas-cart" tabindex="-1" id="carritoMenu">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title"><i class="fa fa-shopping-cart me-2"></i>Tu carrito</h5>
+    <button type="button" class="btn btn-outline-secondary btn-sm" id="clearCartBtn" title="Vaciar carrito"><i class="fa fa-trash"></i></button>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+  </div>
+  <div class="offcanvas-body d-flex flex-column">
+    <div id="cartItemsContainer" class="flex-grow-1 overflow-auto mb-3"></div>
+
+    <div class="border-top pt-3">
+      <div class="d-flex justify-content-between mb-2"><div>Subtotal</div><div id="cartSubtotal">$0.00</div></div>
+      <div class="d-flex justify-content-between mb-3"><div>Envío</div><div id="cartShipping">Gratis</div></div>
+      <div class="d-flex justify-content-between fs-5 fw-bold"><div>Total</div><div id="cartTotal">$0.00</div></div>
+
+      <div class="mt-3 d-grid">
+        <button id="checkoutBtn" class="btn btn-success btn-lg">Proceder a pagar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Checkout modal -->
+<div class="modal fade" id="checkoutModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title">Resumen de pedido</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <div id="checkoutSummary"></div>
+        <hr>
+        <div class="mb-3"><input id="customerName" class="form-control" placeholder="Nombre completo"></div>
+        <div class="mb-3"><input id="customerPhone" class="form-control" placeholder="Teléfono / WhatsApp"></div>
+        <div class="form-text">Demo: al confirmar se vacía el carrito y se simula la compra.</div>
+      </div>
+      <div class="modal-footer"><button id="confirmPurchaseBtn" class="btn btn-primary">Confirmar compra</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- WhatsApp button -->
+<a href="https://wa.me/527221234567?text=Hola,%20quiero%20informaci%C3%B3n%20sobre%20las%20playeras" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Chatea por WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+/*
+  Carrito mejorado: guarda objetos con key única (sku|size|color)
+  Estructura: cart = { key: { sku, name, price, qty, size, color, img } }
+*/
+const STORAGE_KEY = 'ccplayeras_cart_extended';
+
+function getCart(){ try{ return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; }catch(e){ return {}; } }
+function saveCart(cart){ localStorage.setItem(STORAGE_KEY, JSON.stringify(cart)); updateCartUI(); }
+function formatMoney(n){ return '$' + Number(n).toFixed(2); }
+
+/* Add to cart: captura opciones del card (talla, color, qty) */
+document.addEventListener('click', function(e){
+  const addBtn = e.target.closest('.btn-add');
+  if (addBtn){
+    const card = addBtn.closest('.card.product-card');
+    const sku = card.dataset.sku || ('sku-' + Date.now());
+    const name = card.querySelector('.card-title').textContent.trim();
+    const price = Number(card.querySelector('.price').dataset.price) || 0;
+    const size = card.querySelector('.input-size')?.value || '';
+    const color = card.querySelector('.input-color')?.value || '';
+    const qty = Math.max(1, parseInt(card.querySelector('.input-qty')?.value) || 1);
+    const img = card.querySelector('img')?.src || '';
+
+    const key = sku + '|' + size + '|' + color;
+    const cart = getCart();
+    if (cart[key]) {
+      cart[key].qty += qty;
+      cart[key].subtotal = cart[key].qty * cart[key].price;
+    } else {
+      cart[key] = { sku, name, price, qty, size, color, img, subtotal: price * qty };
+    }
+    saveCart(cart);
+    // show offcanvas
+    bootstrap.Offcanvas.getOrCreateInstance(document.getElementById('carritoMenu')).show();
+  }
+
+  // view-more simple
+  const view = e.target.closest('.view-more');
+  if (view){
+    const card = view.closest('.card.product-card');
+    const nm = card.querySelector('.card-title').textContent.trim();
+    alert(nm + '\\nDetalles del producto en desarrollo.');
+  }
+});
+
+/* Update Cart UI */
+const cartItemsContainer = document.getElementById('cartItemsContainer');
+const cartCountBadge = document.getElementById('cartCountBadge');
+const cartSubtotalEl = document.getElementById('cartSubtotal');
+const cartTotalEl = document.getElementById('cartTotal');
+
+function updateCartUI(){
+  const cart = getCart();
+  cartItemsContainer.innerHTML = '';
+  const items = Object.values(cart);
+  if (items.length === 0){
+    cartItemsContainer.innerHTML = '<div class="text-center text-muted p-3">Tu carrito está vacío</div>';
+    cartCountBadge.style.display = 'none';
+    cartSubtotalEl.textContent = formatMoney(0);
+    cartTotalEl.textContent = formatMoney(0);
+    return;
+  }
+
+  items.forEach(item => {
+    const row = document.createElement('div');
+    row.className = 'd-flex align-items-start gap-3 mb-3';
+    row.innerHTML = `
+      <img src="${item.img}" alt="${item.name}" style="width:84px;height:84px;object-fit:cover;border-radius:6px;">
+      <div class="flex-grow-1">
+        <div class="d-flex justify-content-between">
+          <div>
+            <div class="fw-semibold">${item.name}</div>
+            <div class="small text-muted">Talla: ${item.size} · Color: ${item.color}</div>
+          </div>
+          <div class="text-end"><div class="fw-bold">${formatMoney(item.subtotal)}</div></div>
+        </div>
+        <div class="mt-2 d-flex align-items-center gap-2">
+          <button class="btn btn-sm btn-outline-secondary btn-decr">-</button>
+          <input class="form-control form-control-sm qty-input" style="width:72px" value="${item.qty}">
+          <button class="btn btn-sm btn-outline-secondary btn-incr">+</button>
+          <button class="btn btn-sm btn-link text-danger btn-remove ms-2">Eliminar</button>
+        </div>
+      </div>
+    `;
+    // attach events
+    row.querySelector('.btn-decr').addEventListener('click', ()=> changeQty(item, item.qty - 1));
+    row.querySelector('.btn-incr').addEventListener('click', ()=> changeQty(item, item.qty + 1));
+    row.querySelector('.btn-remove').addEventListener('click', ()=> removeItem(item));
+    row.querySelector('.qty-input').addEventListener('change', (ev)=> {
+      let v = parseInt(ev.target.value) || 1; if (v < 1) v = 1; changeQty(item, v);
+    });
+
+    cartItemsContainer.appendChild(row);
+  });
+
+  const subtotal = items.reduce((s,i)=> s + i.subtotal, 0);
+  cartSubtotalEl.textContent = formatMoney(subtotal);
+  cartTotalEl.textContent = formatMoney(subtotal);
+  const totalQty = items.reduce((s,i)=> s + i.qty, 0);
+  cartCountBadge.style.display = totalQty ? 'inline-block' : 'none';
+  cartCountBadge.textContent = totalQty;
+}
+
+function changeQty(itemObj, newQty){
+  const cart = getCart();
+  // find key for itemObj (match by sku|size|color)
+  for (const k in cart){
+    const it = cart[k];
+    if (it.sku === itemObj.sku && it.size === itemObj.size && it.color === itemObj.color){
+      if (newQty <= 0) { delete cart[k]; } else { cart[k].qty = newQty; cart[k].subtotal = cart[k].qty * cart[k].price; }
+      break;
+    }
+  }
+  saveCart(cart);
+}
+
+function removeItem(itemObj){
+  const cart = getCart();
+  for (const k in cart){
+    const it = cart[k];
+    if (it.sku === itemObj.sku && it.size === itemObj.size && it.color === itemObj.color){
+      delete cart[k]; break;
+    }
+  }
+  saveCart(cart);
+}
+
+/* Clear cart */
+document.getElementById('clearCartBtn').addEventListener('click', ()=> {
+  if (confirm('¿Vaciar el carrito?')) { saveCart({}); }
+});
+
+/* Checkout */
+document.getElementById('checkoutBtn').addEventListener('click', ()=> {
+  const items = Object.values(getCart());
+  if (items.length === 0){ alert('Tu carrito está vacío'); return; }
+  let html = '<ul class="list-group mb-3">';
+  items.forEach(it => html += `<li class="list-group-item d-flex justify-content-between"><div>${it.qty} × ${it.name} (${it.size}, ${it.color})</div><div>${formatMoney(it.subtotal)}</div></li>`);
+  html += '</ul>';
+  html += `<div class="d-flex justify-content-between"><div>Subtotal</div><div class="fw-bold">${formatMoney(items.reduce((s,i)=> s+i.subtotal,0))}</div></div>`;
+  document.getElementById('checkoutSummary').innerHTML = html;
+  new bootstrap.Modal(document.getElementById('checkoutModal')).show();
+});
+
+/* Confirm purchase (simulado) */
+document.getElementById('confirmPurchaseBtn').addEventListener('click', ()=> {
+  const name = document.getElementById('customerName').value.trim() || 'Cliente';
+  const phone = document.getElementById('customerPhone').value.trim() || '';
+  // (aquí podrías generar un mensaje de WhatsApp con el resumen)
+  saveCart({});
+  bootstrap.Offcanvas.getOrCreateInstance(document.getElementById('carritoMenu')).hide();
+  bootstrap.Modal.getInstance(document.getElementById('checkoutModal')).hide();
+  setTimeout(()=> alert('Compra confirmada. Gracias ' + name + (phone ? (' · WhatsApp: ' + phone) : '')), 300);
+});
+
+/* Search & category filter */
+document.getElementById('searchInput').addEventListener('input', function(){
+  const q = this.value.trim().toLowerCase();
+  document.querySelectorAll('.product-item').forEach(card => {
+    const team = (card.dataset.team || '').toLowerCase();
+    const title = (card.querySelector('.card-title')?.textContent || '').toLowerCase();
+    const textMatch = !q || team.includes(q) || title.includes(q);
+    const catBtn = document.querySelector('.category-btn.active');
+    const cat = catBtn ? catBtn.dataset.cat : 'all';
+    const catMatch = (cat === 'all') || (card.dataset.cat === cat);
+    card.style.display = (textMatch && catMatch) ? '' : 'none';
+  });
+});
+
+/* Category buttons */
+document.querySelectorAll('.category-btn').forEach(btn => {
+  btn.addEventListener('click', ()=> {
+    document.querySelectorAll('.category-btn').forEach(b=> b.classList.remove('active'));
+    btn.classList.add('active');
+    // trigger search input filter to re-evaluate
+    document.getElementById('searchInput').dispatchEvent(new Event('input'));
+    // scroll to first visible product
+    const first = document.querySelector('.product-item[style*="display: block"], .product-item:not([style])');
+    if (first) first.scrollIntoView({behavior:'smooth', block:'center'});
+  });
+});
+
+/* Add image gallery */
+document.getElementById('btnAgregarImagen').addEventListener('click', function(){
+  const url = document.getElementById('inputImagen').value.trim();
+  if (!url) return alert('Ingresa una URL válida');
+  const col = document.createElement('div'); col.className = 'col-md-3';
+  col.innerHTML = `<div class="card"><img src="${url}" class="card-img-top"><div class="card-body p-2 text-center"><button class="btn btn-sm btn-danger btn-remove-img">Eliminar</button></div></div>`;
+  document.getElementById('galeria').appendChild(col);
+  col.querySelector('.btn-remove-img').addEventListener('click', ()=> col.remove());
+  document.getElementById('inputImagen').value = '';
+});
+
+/* Init */
+updateCartUI();
+
+</script>
+</body>
+</html>
